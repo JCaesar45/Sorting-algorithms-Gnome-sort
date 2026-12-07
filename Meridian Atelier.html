@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridian Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1226;--panel:#161b36;--ink:#f3ecdc;--mute:#a7a9bd;--brass:#c9a35b;--line:#2a3052;--bezel:#c9a35b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0f6;--panel:#fff;--ink:#141833;--mute:#555a78;--brass:#8a6a28;--line:#cfd3e4;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0e1226;--panel:#161b36;--ink:#f3ecdc;--mute:#a7a9bd;--brass:#c9a35b;--line:#2a3052}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+header strong{font-family:"Bodoni Moda",Georgia,serif;font-size:1.25rem;letter-spacing:.02em}
+nav a{margin-left:1.5rem;text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:3rem 0 5rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.9rem)}
+.hero p{color:var(--mute);max-width:46ch;margin:1.5rem 0 2rem}
+.btn{display:inline-block;background:var(--brass);color:#14120a;border:0;border-radius:2px;padding:.85rem 1.6rem;font:600 1rem "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+#dial{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.sec{padding:4rem 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:2rem}
+.row{display:grid;grid-template-columns:1.2fr 2fr auto auto;gap:1.5rem;align-items:center;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:1.5rem}.row span{color:var(--mute)}.row b{font-variant-numeric:tabular-nums}
+.row button{background:none;color:var(--ink);border:1px solid var(--brass);border-radius:2px;padding:.5rem 1rem;font:inherit;cursor:pointer}
+.row button[aria-pressed="true"]{background:var(--brass);color:#14120a}
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;background:var(--panel);padding:1.75rem;border:1px solid var(--line)}
+label{display:grid;gap:.4rem;color:var(--mute);font-size:.95rem}
+select,input[type=email]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:.7rem;font:inherit;width:100%}
+label.check{display:flex;align-items:center;gap:.6rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.total strong{font:500 2.6rem "Bodoni Moda",Georgia,serif;font-variant-numeric:tabular-nums}
+form.wl{display:flex;gap:.75rem;flex-wrap:wrap;max-width:560px}
+form.wl input{flex:1 1 240px;width:auto}
+#msg{min-height:1.6em;margin-top:1rem;color:var(--brass)}
+footer{padding:3rem 0;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}nav a{margin-left:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><strong>Meridian Atelier</strong><nav><a href="#collection">Collection</a><a href="#configure">Configure</a><a href="#waitlist">Waitlist</a></nav></header>
+<section class="hero">
+<div>
+<h1>Time, finished by hand in Neuchâtel.</h1>
+<p>Three automatic calibres, each limited to 120 pieces a year. Choose the case and strap, then reserve your place before the next batch is cut.</p>
+<a class="btn" href="#configure">Build yours</a>
+</div>
+<svg id="dial" viewBox="0 0 200 200" role="img" aria-label="Live analog clock showing your local time"></svg>
+</section>
+<section class="sec" id="collection"><h2>The collection</h2><div id="list"></div></section>
+<section class="sec" id="configure"><h2>Configure</h2>
+<div class="conf">
+<label>Case<select id="case"></select></label>
+<label>Strap<select id="strap"></select></label>
+<label class="check"><input type="checkbox" id="eng"><span id="engl">Engrave caseback</span></label>
+</div>
+<div class="total"><span id="sum">Select a watch above.</span><strong id="price">$0</strong></div>
+</section>
+<section class="sec" id="waitlist"><h2>Join the waitlist</h2>
+<form class="wl" id="wl" novalidate><input type="email" id="email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email"><button class="btn" type="submit">Reserve my place</button></form>
+<p id="msg" role="status" aria-live="polite"></p>
+</section>
+<footer>Meridian Atelier. Prices in US dollars, before shipping and duties.</footer>
+</div>
+<script>
+(()=>{
+const FALLBACK={products:[{id:"nocturne",name:"Nocturne",movement:"Calibre M1, 72h reserve",base:4200},{id:"halcyon",name:"Halcyon",movement:"Calibre M2, GMT complication",base:5600},{id:"equinox",name:"Equinox",movement:"Calibre M3, perpetual calendar",base:7800}],cases:{Steel:0,Titanium:900,"Rose gold":1800},straps:{Leather:0,Mesh:300,Alligator:650},engraving:150};
+const BEZEL={Steel:"#b9c0cc",Titanium:"#8d97a6","Rose gold":"#d9a58f"};
+const $=s=>document.querySelector(s);
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cat=FALLBACK,pick=null;
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+const dial=$("#dial");
+const face=el("circle",{cx:100,cy:100,r:96,fill:"#0a0d1e","stroke-width":6},dial);
+face.style.stroke="var(--bezel)";
+for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5===0,r1=big?80:87;
+el("line",{x1:100+Math.sin(a)*r1,y1:100-Math.cos(a)*r1,x2:100+Math.sin(a)*92,y2:100-Math.cos(a)*92,stroke:big?"#c9a35b":"#6b6f8c","stroke-width":big?2:.8},dial)}
+[["12",100,72],["3",128,103],["6",100,134],["9",72,103]].forEach(([t,x,y])=>{const n=el("text",{x,y,"text-anchor":"middle",fill:"#f3ecdc","font-size":13,"font-family":"Bodoni Moda, Georgia, serif"},dial);n.textContent=t});
+const hH=el("line",{x1:100,y1:100,x2:100,y2:56,stroke:"#f3ecdc","stroke-width":4,"stroke-linecap":"round"},dial);
+const hM=el("line",{x1:100,y1:100,x2:100,y2:38,stroke:"#f3ecdc","stroke-width":2.6,"stroke-linecap":"round"},dial);
+const hS=el("line",{x1:100,y1:114,x2:100,y2:28,stroke:"#c9a35b","stroke-width":1.2},dial);
+el("circle",{cx:100,cy:100,r:3.5,fill:"#c9a35b"},dial);
+function tick(){const d=new Date(),s=d.getSeconds()+(reduce?0:d.getMilliseconds()/1000),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
+hS.setAttribute("transform","rotate("+s*6+" 100 100)");hM.setAttribute("transform","rotate("+m*6+" 100 100)");hH.setAttribute("transform","rotate("+h*30+" 100 100)");
+if(reduce)setTimeout(tick,1000);else requestAnimationFrame(tick)}
+tick();
+function render(){if(!pick)return;
+const c=$("#case").value,s=$("#strap").value,e=$("#eng").checked;
+const total=pick.base+cat.cases[c]+cat.straps[s]+(e?cat.engraving:0);
+$("#price").textContent=money(total);
+$("#sum").textContent=pick.name+", "+c.toLowerCase()+" case, "+s.toLowerCase()+" strap"+(e?", engraved":"");
+document.documentElement.style.setProperty("--bezel",BEZEL[c]||"#c9a35b")}
+function fill(sel,obj){sel.textContent="";for(const k in obj){const o=document.createElement("option");o.value=k;o.textContent=obj[k]?k+" (+"+money(obj[k])+")":k;sel.appendChild(o)}}
+function init(){
+const list=$("#list");list.textContent="";
+cat.products.forEach(p=>{const r=document.createElement("div");r.className="row";
+const h=document.createElement("h3");h.textContent=p.name;
+const m=document.createElement("span");m.textContent=p.movement;
+const b=document.createElement("b");b.textContent="from "+money(p.base);
+const btn=document.createElement("button");btn.type="button";btn.textContent="Select";btn.setAttribute("aria-pressed","false");
+btn.addEventListener("click",()=>{pick=p;list.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));render();$("#configure").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+r.append(h,m,b,btn);list.appendChild(r)});
+fill($("#case"),cat.cases);fill($("#strap"),cat.straps);
+["#case","#strap","#eng"].forEach(s=>$(s).addEventListener("change",render));
+$("#engl").textContent="Engrave caseback (+"+money(cat.engraving)+")";
+pick=cat.products[0];list.querySelector("button").setAttribute("aria-pressed","true");render()}
+async function load(){try{const r=await fetch("/api/products",{headers:{Accept:"application/json"}});if(r.ok){const d=await r.json();if(d&&Array.isArray(d.products)&&d.cases&&d.straps&&typeof d.engraving==="number")cat=d}}catch(e){}init()}
+load();
+$("#wl").addEventListener("submit",async ev=>{ev.preventDefault();
+const inp=$("#email"),msg=$("#msg"),email=inp.value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Enter an email address like name@example.com.";inp.focus();return}
+try{const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
+if(r.status===201){msg.textContent="You are on the list. We will write when the next batch opens.";inp.value="";return}
+if(r.status===400){const d=await r.json().catch(()=>({}));msg.textContent=d.error||"That email was not accepted.";return}
+throw new Error("no backend")}catch(e){
+try{const k="meridian.waitlist",a=JSON.parse(localStorage.getItem(k)||"[]");if(!a.includes(email))a.push(email);localStorage.setItem(k,JSON.stringify(a));msg.textContent="Saved on this device. The live server was not reachable, so we could not send it yet."}
+catch(_){msg.textContent="Could not save your email. Check your connection and try again."}}
+});
+})();
+</script>
+</body>
+</html>
